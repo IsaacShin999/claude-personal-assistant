@@ -1,0 +1,6 @@
+{
+  "schema_version": "2.0",
+  "description": "Cold storage: rotated daily plans + weekly summaries. Read only during monthly/quarterly reviews.",
+  "daily_entries": [],
+  "weekly_summaries": []
+}

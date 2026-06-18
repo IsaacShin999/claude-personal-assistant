@@ -1,0 +1,6 @@
+{
+  "schema_version": "2.0",
+  "description": "Rolling 7-day working memory: daily plans and evening reviews. Older entries rotate into plan_archive.json each Friday.",
+  "last_rotated": null,
+  "days": []
+}

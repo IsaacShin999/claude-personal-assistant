@@ -1,0 +1,33 @@
+# macOS
+.DS_Store
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Claude Code working dirs
+.claude/worktrees/
+.claude/cache/
+
+# Local environment overrides
+.env
+.env.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# OS
+Thumbs.db
+
+# Python (if users add scripts)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node (if users add tooling)
+node_modules/

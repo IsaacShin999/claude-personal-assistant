@@ -1,0 +1,42 @@
+{
+  "schema_version": "3.0",
+  "description": "Annual + operational goals with sub-objectives, monthly progress, weekly status notes. Populated during setup; updated by weekly-status as work delivers against them.",
+  "annual_focus": null,
+  "goals": [],
+  "last_weekly_update": null,
+  "_schema_example_goal": {
+    "id": "goal_NN",
+    "title": "Short, action-oriented title",
+    "description": "Why this matters / who it serves",
+    "category": "annual | operational",
+    "status": "active | paused | completed",
+    "priority": "high | medium | low",
+    "created": "YYYY-MM-DD",
+    "target_date": "YYYY-MM-DD or null",
+    "success_metrics": [
+      "Concrete, numeric criteria"
+    ],
+    "sub_objectives": [
+      {
+        "title": "Concrete chunk of the goal",
+        "status": "pending | in_progress | completed | blocked",
+        "linked_tickets": ["TICKET-KEY"],
+        "notes": "Optional context"
+      }
+    ],
+    "progress_ytd": {
+      "_comment": "For velocity / throughput goals — one entry per month. Filled by weekly-status (or setup first-dive).",
+      "jan_YYYY": {"tickets": 0, "story_points": 0, "note": "optional context"},
+      "feb_YYYY": {"tickets": 0, "story_points": 0}
+    },
+    "baseline_prior_year": {
+      "_comment": "Optional — used for YoY comparison on velocity goals",
+      "avg_tickets_per_month": 0,
+      "avg_sp_per_month": 0,
+      "total_tickets": 0,
+      "total_sp": 0
+    },
+    "weekly_status_YYYY_wNN": "[YYYY-WNN (date range)] One-paragraph status note for the goal this week. Replaced/appended each Friday by weekly-status.",
+    "tags": ["category-tag", "another-tag"]
+  }
+}

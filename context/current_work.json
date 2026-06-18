@@ -1,0 +1,6 @@
+{
+  "schema_version": "2.0",
+  "description": "Active tickets, in-flight tasks, working notes. Populated by setup skill on first run, kept fresh by morning-pull / evening-push.",
+  "tickets": [],
+  "active_notes": []
+}

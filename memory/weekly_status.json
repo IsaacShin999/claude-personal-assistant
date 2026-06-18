@@ -1,0 +1,7 @@
+{
+  "schema_version": "2.0",
+  "description": "Latest weekly snapshot — overwritten each Friday by weekly-status.",
+  "report_date": null,
+  "week_of": null,
+  "delivery_summary": null
+}
