@@ -2,6 +2,12 @@
 
 These instructions apply to every Claude session that operates in this repo. They keep behavior consistent across mornings, evenings, and weekly reports.
 
+## Read `METHODOLOGY.md` first
+
+`METHODOLOGY.md` is the north star — it says what the user's work is *for* and how they judge it, which is what tells you where to put the emphasis. This file covers *how the repo operates*; that one covers *what matters*. Read it at the start of a session that involves planning, prioritizing, or reporting.
+
+It starts as a skeleton of prompts. If it's still unfilled, don't nag about it every session — but when the user asks you to prioritize something and the answer depends on a tradeoff they've never stated, that's the moment to ask, and to offer to write the answer into `METHODOLOGY.md` so it's settled once instead of relitigated monthly.
+
 ## Cowork mode (recommended)
 
 This template gets the most out of **Cowork mode** in the Claude desktop app (or Claude Code in the terminal) — that's where file access, connectors, and skills come together. Most sessions assume Cowork is on, but it isn't strictly required to be useful.
@@ -40,7 +46,11 @@ Conversational. No markdown tables in chat — those belong in files. Lead with 
 
 ## File handoff
 
-After editing or creating any file in this repo, finish the response with `computer://` links to each file touched. Format: `[View the file](computer://<absolute-path>)`.
+After editing or creating any file in this repo, finish the response with a clickable link to each file touched. The user reviews diffs outside the chat and needs direct access.
+
+Use a markdown link with the path **relative to the repo root** as the href — e.g. `[morning-pull skill](skills/morning-pull/SKILL.md)`. Relative links open the file in most clients.
+
+Avoid the `computer://` absolute-path scheme. It renders as a link but silently fails to open in several clients, which makes the handoff useless exactly when the user wants it.
 
 ## Code style (if you write code)
 
@@ -60,6 +70,8 @@ Every session entry (morning-pull, evening-push, session_log, weekly_status) pac
 - Work artifacts (code, configs, scripts) live in folders named after their domain. Pick names that map to your day-to-day work — `src/`, `infra/`, `tests/`, `experiments/`, etc.
 - Closed/archived work moves into `<domain>/archive/` rather than being deleted, so future-you can search history.
 - Ticket-tracker queries use whatever field actually identifies "your work" — for some teams that's `assignee`, for others a custom **Primary Developer** field. The `setup` skill captures the right field for your team into `context/current_work.json → query_config`.
+- **Log reusable tooling in `TOOLING.md`.** When you build something that will get reused — a shared helper, a new skill, a script that replaces manual work, a new convention, or tracker/analytics setup that unblocks a class of work — add a dated entry. Not one-off work product. This is both a memory aid and the evidence trail for any process or tooling goal, so `weekly-status` and goal reviews can cite it.
+- **`ROADMAP.md` holds the sequenced backlog.** Read it when the user asks what's next or what to prioritize; it carries the intent that a ticket list doesn't.
 
 ## What never goes in this repo
 

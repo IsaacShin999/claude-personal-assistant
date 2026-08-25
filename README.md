@@ -8,13 +8,17 @@ This isn't a polished productivity app. It's a *starting point* you'll build out
 
 Out of the box, it can run a basic weekday cycle: pull your tickets in the morning, capture what you got done in the evening, generate a shareable status report on Friday. That's the floor — enough to be useful from day one if you have a ticket tracker and a few minutes to set it up.
 
-The ceiling is whatever you grow it into: more connectors as you bring more of your tools in, custom skills shaped to your specific work, deeper context about how you operate. Most people who stick with this expand it well past the four starter skills within their first month.
+The ceiling is whatever you grow it into: more connectors as you bring more of your tools in, custom skills shaped to your specific work, deeper context about how you operate. Most people who stick with this expand it well past the starter skills within their first month.
 
 If you've never used an AI assistant for work before, this is a low-stakes way to start. Three weeks in, the assistant will know your goals, your velocity, your habits — and it'll be doing things you didn't think to ask it to do on day one.
 
 ### Not just tracking — building
 
-Claude isn't only the bookkeeper here. It's a build partner inside this same repo. When a ticket calls for code — an A/B test script, a quick automation, a UI component, a data pull, a script to clean up a spreadsheet — Claude writes it directly into the repo, iterates with you on it, and links the file to the ticket. The four skills tie the tracking and the building together: morning-pull surfaces what to build today, the build happens in the repo (you can see the diff, push to git, hand off to a teammate), and evening-push captures what shipped along with the file path. Over weeks, the repo becomes both your work-log *and* the actual artifacts you produced.
+Claude isn't only the bookkeeper here. It's a build partner inside this same repo. When a ticket calls for code — an A/B test script, a quick automation, a UI component, a data pull, a script to clean up a spreadsheet — Claude writes it directly into the repo, iterates with you on it, and links the file to the ticket. The daily skills tie the tracking and the building together: morning-pull surfaces what to build today, the build happens in the repo (you can see the diff, push to git, hand off to a teammate), and evening-push captures what shipped along with the file path. Over weeks, the repo becomes both your work-log *and* the actual artifacts you produced.
+
+**Partner, not pipeline — and that's a deliberate choice.** It's tempting to go further and hand the whole job to an agent chain: read the ticket, write the code, check its own work, ship it. That has been tried, and the common failure isn't the engineering — those systems get built and they run. It's that generated output isn't reliably correct, so a human still has to review every result. Reviewing code you didn't scope is *slower* than writing it with the assistant in the first place, and the savings evaporate.
+
+The reason is that the building was never the bottleneck. Deciding **what** to build, and judging **whether the output is actually right**, is — and that part doesn't delegate. So this scaffold keeps you in the loop by design: Claude drafts, you steer, and the conventions you write into `CLAUDE.md` act as guardrails on a human-driven loop rather than instructions to an unattended one. Encode your standards there; that knowledge keeps paying off no matter how good the models get.
 
 ## Getting started
 
@@ -83,7 +87,7 @@ Skill descriptions trigger on natural language — you don't have to memorize co
 
 ## Where it grows from here
 
-The four starter skills are the seed, not the whole tree. Some directions people take this:
+The starter skills are the seed, not the whole tree. Some directions people take this:
 
 **Connect the tools you actually use.** Claude has connectors for most workplace software — full catalog in **Settings → Connectors**. Each new connector becomes data your skills can use:
 
@@ -109,7 +113,7 @@ All auth flows through your Claude client. The repo never sees credentials.
 
 **Capture habits + preferences in `memory/`.** Files for "how I like code reviewed," "my one-on-one structure," "rituals I follow each quarter." Future Claude sessions read them automatically.
 
-The scaffold doesn't care what you stack on it. Start with the four starter skills, see where the assistant feels useful, see where it doesn't, and build the next skill toward the gap.
+The scaffold doesn't care what you stack on it. Start with the starter skills, see where the assistant feels useful, see where it doesn't, and build the next skill toward the gap.
 
 ## What's in the box
 
@@ -128,18 +132,31 @@ The scaffold doesn't care what you stack on it. Start with the four starter skil
 │   ├── setup/SKILL.md             # First-time onboarding + first-dive analysis
 │   ├── morning-pull/SKILL.md      # Morning: pull tracker → generate daily plan
 │   ├── evening-push/SKILL.md      # Evening: capture work → update context
-│   └── weekly-status/SKILL.md     # Friday: weekly report + housekeeping
+│   ├── weekly-status/SKILL.md     # Friday: weekly report + housekeeping
+│   └── cycle-time/SKILL.md        # On demand: how fast work actually moves
+├── METHODOLOGY.md                 # North star — what the work is for, how you judge it
+├── ROADMAP.md                     # Sequenced backlog tied to your goals
+├── TOOLING.md                     # Running log of reusable tooling you build
 ├── CLAUDE.md                      # Working instructions for Claude
 ├── LICENSE                        # MIT
 └── README.md                      # This file
 ```
 
-**The four starter skills:**
+**The starter skills:**
 
 - **`setup`** — one-time onboarding + first-dive analysis (12-month velocity baseline, goal reality check).
 - **`morning-pull`** — daily plan generator. 30-second briefing.
 - **`evening-push`** — end-of-day capture. Updates context, queues tomorrow.
 - **`weekly-status`** — Friday report. Shareable summary + weekly housekeeping.
+- **`cycle-time`** — on-demand read on how fast work actually moves. Separates *your* work time from *waiting on someone else* time, which is usually where the calendar really goes.
+
+**The three docs you fill in over time:**
+
+These start as skeletons of prompts, not blank files. You can't write them cold — they come from noticing what you keep asking the assistant for. Leave them alone for the first couple of weeks; Claude reads the prompts and will ask about the gaps as they come up.
+
+- **`METHODOLOGY.md`** — what your work is *for* and how you judge it. The highest-leverage file in the repo once it's filled in: it's what lets the assistant prioritize the way you would instead of asking every time.
+- **`ROADMAP.md`** — the sequenced backlog. Carries intent that a ticket list doesn't.
+- **`TOOLING.md`** — dated log of reusable things you build. Doubles as the evidence trail when a goal says "improve process and tooling."
 
 **The file structure:**
 
